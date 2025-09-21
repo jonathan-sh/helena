@@ -1,0 +1,55 @@
+server:
+  port: ${PORT:4212}
+  compression:
+    enabled: true
+    mime-types: application/json,application/xml
+    min-response-size: 500
+  forward-headers-strategy: framework
+  servlet:
+    context-path: ${CONTEXT_PATH:/helena}
+    multipart:
+      max-request-size: 10MB
+      max-file-size: 10MB
+logging:
+  level:
+    root: ${LOG_LEVEL:INFO}
+    web: INFO
+    org.springframework: WARN
+    org.hibernate: WARN
+  pattern:
+    console: ${LOG_PATTERN:%d{dd/MM/yyyy HH:mm:ss.SSS} - %-4level - [%F:%L] - %msg%n}
+
+spring:
+  servlet:
+    multipart:
+      max-file-size: 100MB
+      max-request-size: 150MB
+  profiles:
+    active: ${PROFILE:local}
+  cloud:
+    compatibility-verifier:
+      enabled: ${CHECK_ENABLED:false}
+
+---
+spring:
+  application:
+    startup:
+      mode: layered
+  cache:
+    type: caffeine
+  config:
+    activate:
+      on-profile: local
+  datasource:
+    url: ${JDBC_URL:jdbc:postgresql://localhost:5432/helena}
+    username: ${DB_USERNAME:username}
+    password: ${DB_PASSWORD:password}
+    driver-class-name: org.postgresql.Driver
+    hikari:
+      minimum-idle: 2
+      maximum-pool-size: 10
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: update
+    show-sql: false
